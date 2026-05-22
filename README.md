@@ -51,7 +51,7 @@ The default terminal command is `codex`. Change `jutsu.terminalCommand` to use a
 | Action | macOS | Windows/Linux |
 | --- | --- | --- |
 | Send prompt | `Shift+Enter` | `Shift+Enter` |
-| Focus prompt editor from terminal | `Ctrl+X J` | `Ctrl+Alt+J` |
+| Focus prompt editor from terminal | `Ctrl+X J` | `Ctrl+X J` |
 
 You can change these in VS Code Keyboard Shortcuts by searching for:
 

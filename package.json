@@ -76,7 +76,7 @@
       },
       {
         "command": "jutsu.focusPromptEditor",
-        "key": "ctrl+alt+j",
+        "key": "ctrl+x j",
         "mac": "ctrl+x j",
         "when": "terminalFocus"
       }

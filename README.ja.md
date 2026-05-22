@@ -51,7 +51,7 @@ VS Code からインストールする場合:
 | 操作 | macOS | Windows/Linux |
 | --- | --- | --- |
 | プロンプト送信 | `Shift+Enter` | `Shift+Enter` |
-| ターミナルからプロンプトエディタへ戻る | `Ctrl+X J` | `Ctrl+Alt+J` |
+| ターミナルからプロンプトエディタへ戻る | `Ctrl+X J` | `Ctrl+X J` |
 
 ショートカットは VS Code の Keyboard Shortcuts で変更できます。次のコマンド名で検索してください。
 
