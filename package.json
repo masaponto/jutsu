@@ -1,0 +1,161 @@
+{
+  "name": "jutsu",
+  "displayName": "Jutsu",
+  "description": "Compose structured prompts in a Markdown editor and send them to any AI chat CLI running in a VS Code terminal.",
+  "version": "0.0.1",
+  "publisher": "jutsu",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/masaponto/jutsu.git"
+  },
+  "bugs": {
+    "url": "https://github.com/masaponto/jutsu/issues"
+  },
+  "homepage": "https://github.com/masaponto/jutsu#readme",
+  "keywords": [
+    "ai",
+    "chat",
+    "cli",
+    "codex",
+    "markdown",
+    "prompt",
+    "terminal"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:jutsu.openWorkspace",
+    "onCommand:jutsu.sendPrompt",
+    "onCommand:jutsu.sendPromptInsertOnly",
+    "onCommand:jutsu.focusPromptEditor",
+    "onCommand:jutsu.selectTerminal",
+    "onCommand:jutsu.startTerminal"
+  ],
+  "main": "./extension.js",
+  "scripts": {
+    "check": "node --check extension.js",
+    "package": "vsce package"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "jutsu.openWorkspace",
+        "title": "Jutsu: Open Prompt Workspace"
+      },
+      {
+        "command": "jutsu.sendPrompt",
+        "title": "Jutsu: Send Prompt"
+      },
+      {
+        "command": "jutsu.sendPromptInsertOnly",
+        "title": "Jutsu: Insert Prompt Without Sending"
+      },
+      {
+        "command": "jutsu.focusPromptEditor",
+        "title": "Jutsu: Focus Prompt Editor"
+      },
+      {
+        "command": "jutsu.selectTerminal",
+        "title": "Jutsu: Select Target Terminal"
+      },
+      {
+        "command": "jutsu.startTerminal",
+        "title": "Jutsu: Start Chat Terminal"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "jutsu.sendPrompt",
+        "key": "shift+enter",
+        "mac": "shift+enter",
+        "when": "editorTextFocus && editorLangId == markdown && !editorReadonly"
+      },
+      {
+        "command": "jutsu.focusPromptEditor",
+        "key": "ctrl+alt+j",
+        "mac": "ctrl+x j",
+        "when": "terminalFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Jutsu",
+      "properties": {
+        "jutsu.terminalCommand": {
+          "type": "string",
+          "default": "codex",
+          "description": "Command to run when Jutsu starts a new chat terminal."
+        },
+        "jutsu.terminalName": {
+          "type": "string",
+          "default": "jutsu",
+          "description": "Name used for terminals created or selected by Jutsu."
+        },
+        "jutsu.reuseExistingTerminal": {
+          "type": "boolean",
+          "default": false,
+          "description": "Reuse an existing terminal with the Jutsu terminal name instead of creating a fresh right-side editor terminal."
+        },
+        "jutsu.confirmBeforeStartTerminalCommand": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask for confirmation before running the configured terminal command."
+        },
+        "jutsu.sendMode": {
+          "type": "string",
+          "enum": [
+            "execute",
+            "insert"
+          ],
+          "default": "execute",
+          "description": "Whether Jutsu sends the prompt immediately or only inserts it into the terminal input."
+        },
+        "jutsu.sendScope": {
+          "type": "string",
+          "enum": [
+            "selectionOrDocument",
+            "selectionOrSection",
+            "document"
+          ],
+          "default": "selectionOrDocument",
+          "description": "Prompt text to send from the active editor."
+        },
+        "jutsu.promptDirectory": {
+          "type": "string",
+          "default": ".jutsu/prompts",
+          "description": "Workspace-relative directory for prompt Markdown files."
+        },
+        "jutsu.defaultPromptFile": {
+          "type": "string",
+          "default": "default.md",
+          "description": "Default prompt file opened by Jutsu."
+        },
+        "jutsu.confirmBeforeSend": {
+          "type": "boolean",
+          "default": false,
+          "description": "Ask for confirmation before sending a prompt with Shift+Enter or the send command."
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "jutsu.sendPrompt",
+          "when": "editorLangId == markdown",
+          "group": "navigation@10"
+        },
+        {
+          "command": "jutsu.sendPromptInsertOnly",
+          "when": "editorLangId == markdown",
+          "group": "navigation@11"
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.9.1"
+  }
+}
